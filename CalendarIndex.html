@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EduCentral - School Portal</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+    <!-- SCREEN 1: Choose Account Type -->
+    <section id="role-screen" class="login-container">
+        <h1>EduCentral</h1>
+        <p>Welcome! Please choose your account type.</p>
+
+        <button onclick="selectRole('student')">
+            Student
+        </button>
+
+        <button onclick="selectRole('teacher')">
+            Teacher
+        </button>
+    </section>
+
+    <!-- SCREEN 2: Login -->
+    <section id="login-screen" class="login-container" hidden>
+        <h1 id="login-title">Student Login</h1>
+        <p>Enter the account details provided by your school.</p>
+
+        <form id="login-form">
+            <input
+                type="email"
+                id="email"
+                placeholder="School email"
+                required
+            >
+
+            <input
+                type="password"
+                id="password"
+                placeholder="Password"
+                required
+            >
+
+            <button type="submit">Log In</button>
+        </form>
+
+        <p id="login-message"></p>
+
+        <button type="button" onclick="backToRoles()">
+            Back
+        </button>
+    </section>
+
+    <!-- SCREEN 3: Main School Portal -->
+    <div id="portal" hidden>
+
+        <!-- SIDEBAR -->
+        <aside>
+            <div>
+                <h1>Services</h1>
+                <img
+                    src="images/logo.jpg"
+                    alt="Logo"
+                    width="50"
+                >
+            </div>
+
+            <nav>
+                <button onclick="showPage('dashboard')">
+                    Dashboard
+                </button>
+
+                <button onclick="showPage('classes')">
+                    Classes
+                </button>
+
+                <button onclick="showPage('calendar')">
+                    Event Calendar
+                </button>
+
+                <button onclick="showPage('schedules')">
+                    Class Schedules
+                </button>
+
+                <button onclick="showPage('notes')">
+                    Notes Wall
+                </button>
+
+                <button onclick="showPage('lost-and-found')">
+                    Lost and Found
+                </button>
+
+                <button onclick="showPage('reports')">
+                    Report and Suggestions
+                </button>
+
+                <button onclick="showPage('settings')">
+                    Settings
+                </button>
+
+                <button id="logout-button">
+                    Log Out
+                </button>
+            </nav>
+        </aside>
+
+        <!-- MAIN CONTENT -->
+        <main id="main-content">
+            <h2>Dashboard</h2>
+            <p>Welcome to EduCentral!</p>
+        </main>
+
+    </div>
+
+    <!-- SUPABASE LIBRARY -->
+    <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+
+    <!-- MAIN JAVASCRIPT -->
+    <script src="script.js"></script>
+
+</body>
+</html>
